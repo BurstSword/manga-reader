@@ -1,0 +1,75 @@
+<div class="app-shell newsprint-texture" [class.app-shell--reader]="isReaderRoute()">
+  <aside class="app-sidebar" aria-label="Navegacion principal">
+    <div class="app-sidebar-panel">
+      <a class="app-brand" routerLink="/home">
+        <span class="app-brand-mark" aria-hidden="true"></span>
+        <span class="app-kicker">Biblioteca nocturna</span>
+        <strong>
+          <span class="app-brand-wordmark-main">Nights</span>
+          <span class="app-brand-wordmark-accent">Reader</span>
+        </strong>
+      </a>
+    </div>
+
+    <nav class="app-nav">
+      @for (item of navItems; track item.link) {
+        <a
+          class="app-nav-link"
+          [routerLink]="item.link"
+          routerLinkActive="is-active"
+          [routerLinkActiveOptions]="{ exact: item.link === '/home' }"
+        >
+          <span class="nav-item">
+            <span class="nav-item__icon">
+              <app-icon [name]="item.icon" [size]="18" [decorative]="true" />
+            </span>
+            <span class="nav-item__label">{{ item.label }}</span>
+          </span>
+          @if (item.link === '/activity' && activityCount()) {
+            <span class="app-nav-badge">{{ activityCount() }}</span>
+          }
+        </a>
+      }
+    </nav>
+  </aside>
+
+  <div class="app-shell-body">
+    <header class="app-header">
+      <div class="app-header-inner">
+        <a class="app-brand" routerLink="/home">
+          <span class="app-brand-mark" aria-hidden="true"></span>
+          <span class="app-kicker">Biblioteca nocturna</span>
+          <strong>
+            <span class="app-brand-wordmark-main">Nights</span>
+            <span class="app-brand-wordmark-accent">Reader</span>
+          </strong>
+        </a>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <router-outlet />
+    </main>
+  </div>
+
+  <nav class="app-bottom-nav" aria-label="Navegacion principal">
+    @for (item of navItems; track item.link) {
+      <a
+        class="app-bottom-link"
+        [routerLink]="item.link"
+        routerLinkActive="is-active"
+        [routerLinkActiveOptions]="{ exact: item.link === '/home' }"
+      >
+        <span class="nav-item">
+          <span class="nav-item__icon">
+            <app-icon [name]="item.icon" [size]="18" [decorative]="true" />
+          </span>
+          <span class="nav-item__label">{{ item.label }}</span>
+        </span>
+        @if (item.link === '/activity' && activityCount()) {
+          <span class="app-nav-badge">{{ activityCount() }}</span>
+        }
+      </a>
+    }
+  </nav>
+</div>

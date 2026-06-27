@@ -1,0 +1,103 @@
+0 verbose cli C:\Program Files\nodejs\node.exe C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@10.9.3
+2 info using node@v22.20.0
+3 silly config load:file:C:\Program Files\nodejs\node_modules\npm\npmrc
+4 silly config load:file:C:\Users\burst\Desktop\manga-stack\apps\manga-reader\.npmrc
+5 silly config load:file:C:\Users\burst\.npmrc
+6 silly config load:file:C:\Users\burst\AppData\Roaming\npm\etc\npmrc
+7 verbose title npm install @angular/service-worker@20.3.0
+8 verbose argv "install" "@angular/service-worker@20.3.0" "--no-save" "--omit" "optional" "--ignore-scripts" "--cache" ".npm-cache"
+9 verbose logfile logs-max:10 dir:C:\Users\burst\Desktop\manga-stack\apps\manga-reader\.npm-cache\_logs\2026-06-22T10_10_15_667Z-
+10 verbose logfile C:\Users\burst\Desktop\manga-stack\apps\manga-reader\.npm-cache\_logs\2026-06-22T10_10_15_667Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:4345298944 maxSize:1086324736 maxEntrySize:543162368
+13 silly idealTree buildDeps
+14 silly fetch manifest @angular/service-worker@20.3.0
+15 silly packumentCache full:https://registry.npmjs.org/@angular%2fservice-worker cache-miss
+16 verbose shrinkwrap failed to load node_modules/.package-lock.json out of date, updated: node_modules
+17 http cache https://registry.npmjs.org/@angular%2fservice-worker 15ms (cache hit)
+18 silly packumentCache full:https://registry.npmjs.org/@angular%2fservice-worker set size:2958548 disposed:false
+19 silly fetch manifest @angular/core@^20.3.0
+20 silly packumentCache full:https://registry.npmjs.org/@angular%2fcore cache-miss
+21 http cache https://registry.npmjs.org/@angular%2fcore 469ms (cache hit)
+22 silly packumentCache full:https://registry.npmjs.org/@angular%2fcore set size:3046829 disposed:false
+23 silly fetch manifest @angular/core@20.3.0
+24 silly packumentCache full:https://registry.npmjs.org/@angular%2fcore cache-miss
+25 http cache https://registry.npmjs.org/@angular%2fcore 71ms (cache hit)
+26 silly packumentCache full:https://registry.npmjs.org/@angular%2fcore set size:3046829 disposed:false
+27 silly fetch manifest @angular/compiler@^20.3.0
+28 silly packumentCache full:https://registry.npmjs.org/@angular%2fcompiler cache-miss
+29 http cache https://registry.npmjs.org/@angular%2fcompiler 9ms (cache hit)
+30 silly packumentCache full:https://registry.npmjs.org/@angular%2fcompiler set size:2743627 disposed:false
+31 silly fetch manifest @angular/compiler@20.3.0
+32 silly packumentCache full:https://registry.npmjs.org/@angular%2fcompiler cache-miss
+33 http cache https://registry.npmjs.org/@angular%2fcompiler 7ms (cache hit)
+34 silly packumentCache full:https://registry.npmjs.org/@angular%2fcompiler set size:2743627 disposed:false
+35 silly fetch manifest rxjs@~7.8.0
+36 silly packumentCache full:https://registry.npmjs.org/rxjs cache-miss
+37 http cache https://registry.npmjs.org/rxjs 4ms (cache hit)
+38 silly packumentCache full:https://registry.npmjs.org/rxjs set size:980097 disposed:false
+39 silly fetch manifest zone.js@~0.15.0
+40 silly packumentCache full:https://registry.npmjs.org/zone.js cache-miss
+41 http cache https://registry.npmjs.org/zone.js 5ms (cache hit)
+42 silly packumentCache full:https://registry.npmjs.org/zone.js set size:378576 disposed:false
+43 verbose stack Error: could not resolve
+43 verbose stack     at PlaceDep.failPeerConflict (C:\Program Files\nodejs\node_modules\npm\node_modules\@npmcli\arborist\lib\place-dep.js:503:25)
+43 verbose stack     at new PlaceDep (C:\Program Files\nodejs\node_modules\npm\node_modules\@npmcli\arborist\lib\place-dep.js:157:21)
+43 verbose stack     at #buildDepStep (C:\Program Files\nodejs\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\build-ideal-tree.js:920:18)
+43 verbose stack     at async Arborist.buildIdealTree (C:\Program Files\nodejs\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\build-ideal-tree.js:181:7)
+43 verbose stack     at async Promise.all (index 1)
+43 verbose stack     at async Arborist.reify (C:\Program Files\nodejs\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:131:5)
+43 verbose stack     at async Install.exec (C:\Program Files\nodejs\node_modules\npm\lib\commands\install.js:150:5)
+43 verbose stack     at async Npm.exec (C:\Program Files\nodejs\node_modules\npm\lib\npm.js:207:9)
+43 verbose stack     at async module.exports (C:\Program Files\nodejs\node_modules\npm\lib\cli\entry.js:74:5)
+44 error code ERESOLVE
+45 error ERESOLVE could not resolve
+46 error
+47 error While resolving: manga-reader@0.0.0
+47 error Found: @angular/core@20.3.25
+47 error node_modules/@angular/core
+47 error   peerOptional @angular/core@"^20.0.0" from @angular/build@20.3.29
+47 error   node_modules/@angular/build
+47 error     dev @angular/build@"^20.3.4" from the root project
+47 error   peer @angular/core@"20.3.25" from @angular/common@20.3.25
+47 error   node_modules/@angular/common
+47 error     peer @angular/common@"20.3.25" from @angular/forms@20.3.25
+47 error     node_modules/@angular/forms
+47 error       @angular/forms@"^20.3.0" from the root project
+47 error     peer @angular/common@"20.3.25" from @angular/platform-browser@20.3.25
+47 error     node_modules/@angular/platform-browser
+47 error       peerOptional @angular/platform-browser@"^20.0.0" from @angular/build@20.3.29
+47 error       node_modules/@angular/build
+47 error         dev @angular/build@"^20.3.4" from the root project
+47 error       3 more (@angular/forms, @angular/router, the root project)
+47 error     2 more (@angular/router, the root project)
+47 error   4 more (@angular/forms, @angular/platform-browser, ...)
+47 error
+47 error Could not resolve dependency:
+47 error @angular/service-worker@"20.3.0" from the root project
+47 error
+47 error Conflicting peer dependency: @angular/core@20.3.0
+47 error node_modules/@angular/core
+47 error   peer @angular/core@"20.3.0" from @angular/service-worker@20.3.0
+47 error   node_modules/@angular/service-worker
+47 error     @angular/service-worker@"20.3.0" from the root project
+47 error
+47 error Fix the upstream dependency conflict, or retry
+47 error this command with --force or --legacy-peer-deps
+47 error to accept an incorrect (and potentially broken) dependency resolution.
+48 error
+48 error
+48 error For a full report see:
+48 error C:\Users\burst\Desktop\manga-stack\apps\manga-reader\.npm-cache\_logs\2026-06-22T10_10_15_667Z-eresolve-report.txt
+49 silly unfinished npm timer reify 1782123016199
+50 silly unfinished npm timer reify:loadTrees 1782123016200
+51 silly unfinished npm timer idealTree:buildDeps 1782123016289
+52 silly unfinished npm timer idealTree:#root 1782123016290
+53 verbose cwd C:\Users\burst\Desktop\manga-stack\apps\manga-reader
+54 verbose os Windows_NT 10.0.26200
+55 verbose node v22.20.0
+56 verbose npm  v10.9.3
+57 verbose exit 1
+58 verbose code 1
+59 error A complete log of this run can be found in: C:\Users\burst\Desktop\manga-stack\apps\manga-reader\.npm-cache\_logs\2026-06-22T10_10_15_667Z-debug-0.log

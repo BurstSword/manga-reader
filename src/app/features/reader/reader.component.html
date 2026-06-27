@@ -1,0 +1,283 @@
+<section class="app-page reader-page-layout">
+  <div class="reader-shell" [class.is-vertical]="isVerticalMode">
+    <header class="reader-topbar" [class.reader-topbar--hidden]="!isTopbarVisible">
+      <app-icon-button
+        icon="back"
+        label="Volver"
+        ariaLabel="Volver a la serie"
+        variant="ghost"
+        [showLabel]="false"
+        (pressed)="goBack()"
+      ></app-icon-button>
+
+      <div class="reader-title">
+        <h1>{{ readerTitle }}</h1>
+        <p class="reader-topbar-meta">Pagina {{ pageCounterLabel }}</p>
+      </div>
+
+      <div class="reader-topbar-actions">
+        @if (hasPreviousChapter) {
+          <app-icon-button
+            icon="previous"
+            label="Capitulo anterior"
+            ariaLabel="Abrir capitulo anterior"
+            variant="ghost"
+            [showLabel]="false"
+            (pressed)="goToPreviousChapter()"
+          ></app-icon-button>
+        }
+
+        <app-icon-button
+          [icon]="modeIcon"
+          [label]="modeLabel"
+          [ariaLabel]="nextModeAriaLabel"
+          variant="ghost"
+          [showLabel]="false"
+          (pressed)="cycleReadingMode()"
+        ></app-icon-button>
+
+        @if (isPageMode && isZoomed) {
+          <app-icon-button
+            class="reader-zoom-reset"
+            icon="reset"
+            label="Restablecer zoom"
+            ariaLabel="Restablecer zoom"
+            variant="ghost"
+            [showLabel]="false"
+            (pressed)="resetZoom()"
+          ></app-icon-button>
+        }
+
+        @if (hasNextChapter) {
+          <app-icon-button
+            icon="next"
+            label="Siguiente capitulo"
+            ariaLabel="Abrir siguiente capitulo"
+            variant="ghost"
+            [showLabel]="false"
+            (pressed)="goToNextChapter()"
+          ></app-icon-button>
+        }
+      </div>
+    </header>
+
+    @if (loading) {
+      <div class="reader-state" aria-live="polite">
+        <p class="reader-state-label">Cargando capitulo...</p>
+      </div>
+    } @else if (errorMessage && (!pages.length || (!isVerticalMode && !currentPageUrl))) {
+      <section class="reader-state reader-state--error" role="alert">
+        <p class="reader-state-label">No se pudo abrir el capitulo.</p>
+        <p class="reader-state-detail">{{ errorMessage }}</p>
+        <div class="reader-state-actions">
+          <button class="app-button app-button-secondary" type="button" (click)="openSeriesView()">
+            <app-icon name="back" [size]="18" [decorative]="true" />
+            Volver a la serie
+          </button>
+          <button class="app-button app-button-primary" type="button" (click)="retryReader()">
+            <app-icon name="refresh" [size]="18" [decorative]="true" />
+            Reintentar
+          </button>
+        </div>
+      </section>
+    } @else if (isVerticalMode) {
+      <div class="reader-vertical" (click)="revealReaderChrome()">
+        @for (page of pages; track page.number; let pageIndex = $index) {
+          <div class="reader-vertical-page" #verticalPageItem>
+            @if (pageIndex > 0) {
+              <div class="reader-page-separator" aria-hidden="true"></div>
+            }
+
+            @if (verticalPageUrl(page.number); as pageUrl) {
+              <img
+                class="reader-vertical-image"
+                [src]="pageUrl"
+                [alt]="'Pagina ' + (pageIndex + 1) + ' de ' + readerTitle"
+                loading="lazy"
+                draggable="false"
+              />
+            } @else {
+              <div class="reader-vertical-placeholder">
+                <span>{{ isVerticalPageLoading(page.number) ? 'Cargando pagina...' : 'Preparando lectura...' }}</span>
+              </div>
+            }
+          </div>
+        }
+
+        <section class="reader-chapter-end">
+          <p class="reader-end-kicker">Fin del capitulo</p>
+          <p class="reader-end-copy">{{ verticalEndHint }}</p>
+
+          <div class="reader-end-actions">
+            @if (hasNextChapter) {
+              <button class="app-button app-button-primary" type="button" (click)="goToNextChapter()">
+                <app-icon name="next" [size]="18" [decorative]="true" />
+                Siguiente capitulo
+              </button>
+            } @else {
+              <span class="reader-end-status">Ultimo capitulo disponible</span>
+            }
+          </div>
+
+          <button class="reader-end-link" type="button" (click)="openSeriesView()">Volver a la serie</button>
+        </section>
+      </div>
+    } @else if (isSpreadMode) {
+      <div class="reader-stage">
+        <div class="reader-image-wrap reader-spread-wrap" (pointermove)="handleReaderMouseMove()" (pointerdown)="revealReaderChrome()">
+          <button
+            class="reader-tap-zone reader-tap-zone--left reader-tap-zone-button"
+            type="button"
+            aria-label="Paginas anteriores"
+            [disabled]="pageLoading || !canGoPrevious"
+            (click)="previousPage()"
+          ></button>
+          <button
+            class="reader-tap-zone reader-tap-zone--right reader-tap-zone-button"
+            type="button"
+            aria-label="Paginas siguientes"
+            [disabled]="pageLoading || !canGoNext"
+            (click)="nextPage()"
+          ></button>
+
+          <div class="reader-spread" [class.reader-spread--single]="!hasSpreadRightPage">
+            @if (currentPageUrl) {
+              <div class="reader-spread-page" [class.reader-spread-page--single]="!hasSpreadRightPage">
+                <img
+                  class="reader-spread-image"
+                  [src]="currentPageUrl"
+                  [alt]="'Pagina ' + (currentSpreadStartIndex + 1) + ' de ' + readerTitle"
+                  draggable="false"
+                />
+              </div>
+            }
+
+            @if (currentSecondaryPageUrl) {
+              <div class="reader-spread-page">
+                <img
+                  class="reader-spread-image"
+                  [src]="currentSecondaryPageUrl"
+                  [alt]="'Pagina ' + (currentSpreadEndIndex + 1) + ' de ' + readerTitle"
+                  draggable="false"
+                />
+              </div>
+            }
+
+            @if (!currentPageUrl && !pageLoading) {
+              <div class="reader-placeholder">
+                <span>No se pudo cargar la pagina.</span>
+              </div>
+            }
+          </div>
+
+          @if (pageLoading) {
+            <div class="reader-page-loading">
+              <span class="reader-loading-chip">Cargando paginas...</span>
+            </div>
+          }
+
+          <div class="reader-floating-controls reader-floating-controls--overlay" aria-label="Controles de lectura">
+            <app-icon-button
+              class="reader-floating-control"
+              icon="previous"
+              [label]="previousStepLabel"
+              [ariaLabel]="previousStepLabel"
+              variant="ghost"
+              [showLabel]="false"
+              [disabled]="!canGoPrevious"
+              (pressed)="previousPage()"
+            ></app-icon-button>
+            <app-icon-button
+              class="reader-floating-control"
+              icon="next"
+              [label]="nextStepLabel"
+              [ariaLabel]="nextStepLabel"
+              variant="ghost"
+              [showLabel]="false"
+              [disabled]="!canGoNext"
+              (pressed)="nextPage()"
+            ></app-icon-button>
+          </div>
+        </div>
+
+        @if (errorMessage && currentPageUrl) {
+          <p class="reader-inline-error">{{ errorMessage }}</p>
+        }
+      </div>
+    } @else {
+      <div class="reader-stage">
+        <div
+          class="reader-image-wrap reader-page-viewport"
+          #pageViewport
+          (mousemove)="handleReaderMouseMove()"
+          (pointerdown)="handleViewportPointerDown($event)"
+          (pointermove)="handleViewportPointerMove($event)"
+          (pointerup)="handleViewportPointerUp($event)"
+          (pointercancel)="handleViewportPointerCancel($event)"
+          (pointerleave)="handleViewportPointerCancel($event)"
+        >
+          <div class="reader-tap-zone reader-tap-zone--left" aria-hidden="true"></div>
+          <div class="reader-tap-zone reader-tap-zone--right" aria-hidden="true"></div>
+
+          @if (currentPageUrl) {
+            <img
+              #pageImage
+              class="reader-page-image"
+              [class.zoomed]="isZoomed"
+              [style.transform]="imageTransform"
+              [src]="currentPageUrl"
+              [alt]="'Pagina ' + currentPageNumber + ' de ' + readerTitle"
+              draggable="false"
+              (dblclick)="handleImageDoubleClick($event)"
+            />
+          } @else {
+            <div class="reader-placeholder">
+              <span>No se pudo cargar la pagina.</span>
+            </div>
+          }
+
+          @if (tapHintVisible && !isZoomed && !pageLoading) {
+            <div class="reader-tap-hint">
+              <app-icon name="previous" [size]="14" [decorative]="true" />
+              <span>Toca los lados para pasar pagina</span>
+              <app-icon name="next" [size]="14" [decorative]="true" />
+            </div>
+          }
+
+          @if (pageLoading) {
+            <div class="reader-page-loading">
+              <span class="reader-loading-chip">Cargando pagina...</span>
+            </div>
+          }
+
+          <div class="reader-floating-controls reader-floating-controls--overlay" aria-label="Controles de lectura">
+            <app-icon-button
+              class="reader-floating-control"
+              icon="previous"
+              [label]="previousStepLabel"
+              [ariaLabel]="previousStepLabel"
+              variant="ghost"
+              [showLabel]="false"
+              [disabled]="!canGoPrevious"
+              (pressed)="previousPage()"
+            ></app-icon-button>
+            <app-icon-button
+              class="reader-floating-control"
+              icon="next"
+              [label]="nextStepLabel"
+              [ariaLabel]="nextStepLabel"
+              variant="ghost"
+              [showLabel]="false"
+              [disabled]="!canGoNext"
+              (pressed)="nextPage()"
+            ></app-icon-button>
+          </div>
+        </div>
+
+        @if (errorMessage && currentPageUrl) {
+          <p class="reader-inline-error">{{ errorMessage }}</p>
+        }
+      </div>
+    }
+  </div>
+</section>

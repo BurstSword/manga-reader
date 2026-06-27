@@ -1,0 +1,86 @@
+.loading-state-panel {
+  position: relative;
+  overflow: hidden;
+  padding: 1.1rem;
+  border: 1px solid var(--app-border);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.014), transparent 22%),
+    var(--surface-1);
+}
+
+.loading-state-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.03), transparent 18%),
+    radial-gradient(circle at top right, rgba(255, 77, 77, 0.05), transparent 28%);
+  opacity: 0.7;
+}
+
+.loading-state {
+  position: relative;
+  z-index: 1;
+  min-height: 180px;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+}
+
+.loading-copy {
+  display: grid;
+  gap: 0.45rem;
+  padding-top: 0.15rem;
+}
+
+.loading-copy .app-kicker {
+  color: var(--text-muted);
+}
+
+.spinner {
+  display: inline-block;
+  width: 46px;
+  height: 46px;
+  border: 4px solid rgba(255, 255, 255, 0.08);
+  border-top-color: var(--accent);
+  border-right-color: var(--warning);
+  border-radius: 50%;
+  flex: 0 0 auto;
+  animation: spin 0.9s linear infinite;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.02),
+    0 0 0 1px rgba(255, 255, 255, 0.03);
+  will-change: transform;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .loading-state {
+    min-height: 168px;
+  }
+}
+
+:root[data-theme='light'] .loading-state-panel {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.48), transparent 24%),
+    rgba(255, 248, 240, 0.98);
+}
+
+:root[data-theme='light'] .spinner {
+  border-color: rgba(23, 19, 24, 0.08);
+  border-top-color: var(--accent);
+  border-right-color: var(--warning);
+}
+
+:root[data-theme='light'] .loading-state-panel::before {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.4), transparent 18%),
+    radial-gradient(circle at top right, rgba(217, 67, 82, 0.05), transparent 28%);
+}

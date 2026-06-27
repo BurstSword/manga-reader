@@ -1,0 +1,140 @@
+.library-page {
+  gap: 1.8rem;
+}
+
+.library-head {
+  display: grid;
+  gap: 0.45rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.library-head-copy {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.library-head-copy .app-page-subtitle {
+  max-width: 36ch;
+}
+
+.library-toolbar {
+  align-items: end;
+  position: relative;
+  gap: 0.8rem;
+  padding-top: 0.1rem;
+}
+
+.library-toolbar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.2rem;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 77, 77, 0.24), transparent 70%);
+  pointer-events: none;
+}
+
+.library-search {
+  position: relative;
+  flex: 1 1 auto;
+  max-width: 520px;
+}
+
+.library-search .app-input {
+  min-height: 54px;
+  padding-inline: 2.7rem 1rem;
+}
+
+.library-search-icon {
+  position: absolute;
+  left: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--app-text-soft);
+  z-index: 1;
+}
+
+.library-toolbar-actions {
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.library-refresh-button {
+  flex: 0 0 auto;
+}
+
+.library-shelf-grid {
+  gap: 1.6rem 1rem;
+}
+
+.library-shelf-grid::before {
+  content: '';
+  display: block;
+  grid-column: 1 / -1;
+  height: 1px;
+  margin-bottom: 0.65rem;
+  background: linear-gradient(90deg, rgba(255, 77, 77, 0.18), transparent 72%);
+}
+
+.library-feedback {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1rem;
+  border: 1px solid var(--app-border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-1);
+}
+
+.library-skeleton,
+.library-skeleton-copy {
+  display: grid;
+  gap: 0.7rem;
+}
+
+:root[data-theme='light'] .library-feedback {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.62), transparent 22%),
+    #fffaf3;
+  border-color: rgba(23, 19, 24, 0.12);
+}
+
+:root[data-theme='light'] .library-head {
+  border-bottom-color: rgba(23, 19, 24, 0.08);
+}
+
+:root[data-theme='light'] .library-toolbar::after,
+:root[data-theme='light'] .library-shelf-grid::before {
+  background: linear-gradient(90deg, rgba(217, 67, 82, 0.18), transparent 72%);
+}
+
+@media (min-width: 980px) {
+  .library-page {
+    gap: 1.95rem;
+  }
+
+  .library-toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .library-shelf-grid {
+    gap: 1.8rem 1.1rem;
+  }
+}
+
+@media (max-width: 859px) {
+  .library-toolbar {
+    align-items: stretch;
+  }
+
+  .library-search {
+    max-width: none;
+  }
+
+  .library-toolbar-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

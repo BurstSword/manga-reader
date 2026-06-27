@@ -1,0 +1,106 @@
+<section class="app-page settings-page">
+  <header class="app-page-header settings-header">
+    <div>
+      <h1 class="app-page-title">Ajustes</h1>
+      <p class="app-page-subtitle">Personaliza tu experiencia de lectura nocturna.</p>
+    </div>
+  </header>
+
+  <section class="settings-stack">
+    <article class="settings-block">
+      <div class="settings-section-head">
+        <p class="app-kicker">Cuenta</p>
+      </div>
+
+      <div class="settings-card">
+        <div class="settings-account">
+          <div class="settings-avatar" aria-hidden="true">
+            {{ sessionEmail.slice(0, 1).toUpperCase() }}
+          </div>
+
+          <div class="settings-account-copy">
+            <h2 class="app-main-title">{{ sessionEmail }}</h2>
+            <p class="app-page-subtitle">Tu progreso y tus lecturas se guardan con esta cuenta.</p>
+          </div>
+        </div>
+
+        <div class="app-actions">
+          <button class="app-button app-button-secondary settings-logout" type="button" (click)="logout()">
+            <app-icon name="logout" [size]="18" [decorative]="true" />
+            Cerrar sesion
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <article class="settings-block">
+      <div class="settings-section-head">
+        <p class="app-kicker">Preferencias</p>
+      </div>
+
+      <div class="settings-card">
+        <div class="settings-copy">
+          <h2 class="app-main-title">Tema Visual</h2>
+        </div>
+
+        <div class="theme-option-grid" role="radiogroup" aria-label="Tema">
+          @for (option of themeOptions; track option.value) {
+            <button
+              class="theme-option"
+              type="button"
+              role="radio"
+              [attr.aria-checked]="themePreference() === option.value"
+              [class.is-selected]="themePreference() === option.value"
+              [attr.data-theme-option]="option.value"
+              (click)="setThemePreference(option.value)"
+            >
+              <span class="theme-option__icon" aria-hidden="true">
+                <app-icon [name]="option.icon" [size]="22" [decorative]="true" />
+              </span>
+              <span class="theme-option__label">{{ option.label }}</span>
+            </button>
+          }
+        </div>
+
+        <div class="settings-status-list" aria-live="polite">
+          <div class="settings-status-row">
+            <span>Tema activo</span>
+            <strong>{{ effectiveThemeLabel }}</strong>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="settings-block">
+      <div class="settings-section-head">
+        <p class="app-kicker">App</p>
+      </div>
+
+      <div class="settings-card">
+        <div class="settings-copy">
+          <h2 class="app-main-title">{{ isStandalone() ? 'Modo app activo' : 'Instalar Nights Reader' }}</h2>
+          <p class="app-page-subtitle">{{ installSupportMessage }}</p>
+        </div>
+
+        <div class="settings-status-list" aria-live="polite">
+          <div class="settings-status-row">
+            <span>Estado</span>
+            <strong>{{ appModeLabel }}</strong>
+          </div>
+          @if (!isOnline()) {
+            <p class="error-text">No se pudo comprobar el estado de la app.</p>
+          }
+        </div>
+
+        <div class="app-actions">
+          @if (isInstallable() && !isStandalone()) {
+            <button class="app-button app-button-primary" type="button" (click)="installApp()">
+              <app-icon name="plus" [size]="18" [decorative]="true" />
+              Instalar app
+            </button>
+          }
+        </div>
+      </div>
+    </article>
+  </section>
+</section>

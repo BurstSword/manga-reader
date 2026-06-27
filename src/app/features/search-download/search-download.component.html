@@ -1,0 +1,426 @@
+<section class="app-page search-page" [class.search-page--embedded]="embeddedMode">
+  @if (!embeddedMode) {
+    <section class="search-hero">
+      <div class="search-hero-copy">
+        <p class="app-kicker">{{ launchedFromSeries ? 'Descargar capitulos' : 'Buscar manga' }}</p>
+        <h1 class="app-page-title">
+          {{ launchedFromSeries ? 'Buscando capitulos para ' + launchedSeriesTitle : 'Encuentra una serie y anadela a tu biblioteca.' }}
+        </h1>
+        <p class="app-page-subtitle">
+          {{ launchedFromSeries
+            ? 'Elige la version que quieres usar para descargar capitulos nuevos sin perder tu progreso.'
+            : 'Busca una serie, elige capitulos y deja la descarga preparada sin salir de la app.' }}
+        </p>
+      </div>
+
+      <form class="search-form" [formGroup]="searchForm" (ngSubmit)="submitSearch()">
+        <label class="app-label search-field">
+          <span class="app-label-text">Nombre del manga</span>
+          <input class="app-input search-input" type="text" formControlName="searchTerm" placeholder="Ej. Blue Lock, One Piece, Berserk..." />
+        </label>
+
+        <button class="app-button app-button-primary search-button" type="submit" [disabled]="searchLoading || sourcesLoading">
+          <app-icon name="search" [size]="18" [decorative]="true" />
+          {{ searchLoading ? 'Buscando...' : 'Buscar' }}
+        </button>
+      </form>
+    </section>
+  }
+
+  @if (statusPanel) {
+    <section class="search-status-panel" [class.is-success]="statusPanel.tone === 'success'" [class.is-error]="statusPanel.tone === 'error'" aria-live="polite">
+      <p>{{ statusPanel.title }}</p>
+      @if (statusPanel.detail) {
+        <p class="app-muted">{{ statusPanel.detail }}</p>
+      }
+    </section>
+  }
+
+  @if (selectedResult) {
+    <section class="selected-workspace" #chaptersPanel>
+      <section class="selected-panel">
+        <div class="selected-panel-top">
+      <div class="selected-manga">
+            <div class="selected-manga-cover app-cover">
+              @if (selectedCoverUrl(); as cover) {
+                <img [src]="cover" [alt]="'Portada de ' + selectedResult.manga.title" decoding="async" />
+              } @else {
+                <div class="app-cover-placeholder">
+                  <span>{{ resultPlaceholderLabel(selectedResult) }}</span>
+                </div>
+              }
+            </div>
+
+            <div class="selected-manga-copy">
+              <p class="app-kicker">Descargar capitulos</p>
+              <h2 class="app-main-title" #chaptersHeading tabindex="-1">{{ selectedResult.manga.title }}</h2>
+              <p class="selected-summary">{{ selectedAvailabilitySummary() }}</p>
+              @if (sentChapterCountValue) {
+                <p class="selected-summary app-muted">{{ sentChapterCountValue }} capitulos enviados en esta sesion</p>
+              }
+              @if (selectedResult.isPartial) {
+                <p class="search-result-warning">{{ partialWarningText(selectedResult) }}</p>
+              }
+            </div>
+          </div>
+
+          <div class="selected-primary-action">
+            <div class="selected-primary-copy">
+              <p class="app-kicker">Descarga principal</p>
+              <h3>Empieza aqui</h3>
+              <p class="app-muted">{{ primaryDownloadActionHint() }}</p>
+            </div>
+
+            <button
+              class="app-button app-button-primary selected-primary-button"
+              type="button"
+              (click)="triggerPrimaryDownloadAction()"
+              [disabled]="bulkDownloadLoading || chapterLoading"
+            >
+              <app-icon [name]="primaryDownloadActionIcon()" [size]="18" [decorative]="true" />
+              {{ bulkDownloadLoading ? 'Enviando descarga...' : primaryDownloadActionLabel() }}
+            </button>
+          </div>
+        </div>
+
+        <div class="selected-secondary-actions">
+          @if (shouldShowDownloadAllAction()) {
+            <article class="selected-action-tile">
+              <div class="selected-action-copy">
+                <h4>Descargar todo</h4>
+                <p class="app-muted">{{ downloadAllActionDescription() }}</p>
+              </div>
+              <button
+                class="app-button app-button-secondary"
+                type="button"
+                (click)="downloadAllChapters()"
+                [disabled]="!canDownloadAllChapters()"
+              >
+                <app-icon name="download" [size]="18" [decorative]="true" />
+                Descargar todo
+              </button>
+            </article>
+          }
+
+          @if (embeddedMode) {
+            <article class="selected-action-tile">
+              <div class="selected-action-copy">
+                <h4>Buscar manualmente</h4>
+                <p class="app-muted">Si prefieres revisar otras versiones o cambiar el nombre.</p>
+              </div>
+              <button class="app-button app-button-secondary" type="button" (click)="searchManuallyFromSeriesContext()">
+                <app-icon name="search" [size]="18" [decorative]="true" />
+                Abrir buscador
+              </button>
+            </article>
+          } @else {
+            <article class="selected-action-tile">
+              <div class="selected-action-copy">
+                <h4>Ver actividad</h4>
+                <p class="app-muted">{{ activityActionDescription() }}</p>
+              </div>
+              <a class="app-button app-button-secondary" routerLink="/activity">
+                <app-icon name="activity" [size]="18" [decorative]="true" />
+                Ver actividad
+              </a>
+            </article>
+          }
+
+          @if (shouldShowRangeAction()) {
+            <article class="selected-action-tile">
+              <div class="selected-action-copy">
+                <h4>Elegir rango</h4>
+                <p class="app-muted">{{ rangeActionDescription() }}</p>
+              </div>
+              <button
+                class="app-button app-button-secondary"
+                type="button"
+                (click)="openRangeDialog()"
+                [disabled]="chapterLoading || bulkDownloadLoading || !totalChapterCount()"
+              >
+                <app-icon name="list" [size]="18" [decorative]="true" />
+                Elegir rango
+              </button>
+            </article>
+          }
+        </div>
+
+        @if (!pendingChapterCountValue && !chapterLoading) {
+          <p class="selected-inline-note">No queda nada pendiente por ahora.</p>
+        }
+
+        @if (downloadError) {
+          <div class="download-feedback" aria-live="polite">
+            <p>{{ downloadError }}</p>
+          </div>
+        }
+
+        @if (downloadMessage) {
+          <div class="download-feedback success" aria-live="polite">
+            <p>{{ downloadMessage }}</p>
+            <p class="app-muted">{{ downloadHint }}</p>
+            <div class="app-actions">
+              <a class="app-button app-button-secondary" routerLink="/activity">
+                <app-icon name="activity" [size]="18" [decorative]="true" />
+                Ver actividad
+              </a>
+              <a class="app-button app-button-secondary" routerLink="/library">
+                <app-icon name="library" [size]="18" [decorative]="true" />
+                Ir a biblioteca
+              </a>
+              <a class="app-button app-button-secondary" routerLink="/search-download">
+                <app-icon name="search" [size]="18" [decorative]="true" />
+                Seguir buscando
+              </a>
+            </div>
+          </div>
+        }
+      </section>
+
+      @if (!embeddedMode) {
+        <section class="chapters-panel">
+        @if (chapterError) {
+          <p class="error-text">{{ chapterError }}</p>
+        } @else if (chapterLoading) {
+          <app-loading-state label="Cargando capitulos..." detail="Estamos reuniendo los capitulos disponibles para esta serie." />
+        } @else if (!selectedResult.chapters.length) {
+          <app-empty-state
+            title="No hay capitulos listos para descargar."
+            message="Prueba con otra serie o vuelve a buscar."
+          />
+        } @else {
+          <div class="chapters-header">
+            <div>
+              <p class="app-kicker">Capítulos</p>
+              <h3>Capitulos disponibles</h3>
+              <p class="selected-summary">{{ visibleChaptersSummary }}</p>
+            </div>
+            <p class="metadata-inline">
+              <span>{{ totalChapterCountValue }} capitulos</span>
+            </p>
+          </div>
+
+          <div class="chapter-rows">
+            @for (chapter of visibleChapters; track chapter.id) {
+              <article class="chapter-row chapter-download-row">
+                <div class="chapter-row-copy">
+                  <h3>{{ chapter.name }}</h3>
+                  <p class="chapter-row-meta">
+                    <span>Capitulo {{ chapter.chapterNumber }}</span>
+                    @if (chapter.pageCount) {
+                      <span>{{ chapter.pageCount }} paginas</span>
+                    }
+                  </p>
+                  <div class="status-row">
+                    <span
+                      class="status-text chapter-row-status"
+                      [class.status-text--success]="chapter.isDownloaded || isChapterInLibrary(chapter)"
+                      [class.status-text--progress]="isChapterSent(chapter)"
+                      [class.status-text--pending]="!chapter.isDownloaded && !isChapterInLibrary(chapter) && !isChapterSent(chapter)"
+                    >
+                      @if (chapter.isDownloaded || isChapterInLibrary(chapter)) {
+                        <app-icon name="check" [size]="14" [decorative]="true" />
+                      } @else if (isChapterSent(chapter)) {
+                        <app-icon name="clock" [size]="14" [decorative]="true" />
+                      }
+                      {{ chapterStatusLabel(chapter) }}
+                    </span>
+                  </div>
+                </div>
+                @if (canDownloadChapter(chapter)) {
+                  <div class="chapter-row-actions">
+                    <button
+                      class="app-button app-button-secondary chapter-inline-button"
+                      type="button"
+                      (click)="downloadChapter(chapter)"
+                      [disabled]="downloadingChapterId === chapter.id || bulkDownloadLoading"
+                    >
+                      <app-icon name="download" [size]="16" [decorative]="true" />
+                      {{ chapterButtonLabel(chapter) }}
+                    </button>
+                  </div>
+                }
+              </article>
+            }
+          </div>
+
+          @if (hasMoreVisibleChapters) {
+            <button class="app-button app-button-secondary chapter-more-button" type="button" (click)="showMoreChapters()">
+              <app-icon name="plus" [size]="18" [decorative]="true" />
+              Mostrar mas
+            </button>
+          }
+        }
+        </section>
+      }
+    </section>
+  }
+
+  @if (sourcesLoading) {
+    <app-loading-state
+      label="Preparando busqueda"
+      detail="Estamos dejando lista la busqueda para que solo tengas que escribir el titulo."
+    />
+  } @else if (sourcesError) {
+    <section class="search-feedback" role="alert">
+      <div>
+        <p class="app-kicker">Busqueda</p>
+        <h2 class="app-main-title">No se pudo preparar la busqueda.</h2>
+        <p class="error-text">{{ sourcesError }}</p>
+      </div>
+      <button class="app-button app-button-primary" type="button" (click)="retrySources()">
+        <app-icon name="refresh" [size]="18" [decorative]="true" />
+        Reintentar
+      </button>
+    </section>
+  } @else if (searchLoading) {
+    <app-loading-state [label]="searchPhase || 'Buscando manga...'" detail="Esto puede tardar un momento mientras revisamos varias opciones." />
+  } @else if (searchError) {
+    <section class="search-feedback" role="alert">
+      <div>
+        <p class="app-kicker">Busqueda</p>
+        <h2 class="app-main-title">No se pudo preparar la busqueda.</h2>
+        <p class="error-text">{{ searchError }}</p>
+      </div>
+    </section>
+  } @else if (!hasSearched) {
+    <app-empty-state title="Busca una serie para empezar." message="Escribe un nombre y te mostraremos las opciones disponibles." />
+  } @else if (strictSearchNoMatch) {
+    <section class="search-feedback" role="status" aria-live="polite">
+      <div>
+        <p class="app-kicker">Descargar capitulos</p>
+        <h2 class="app-main-title">No hemos encontrado una coincidencia exacta para esta serie.</h2>
+        <p class="app-muted">Puedes hacer una busqueda manual por si aparece con otro nombre.</p>
+      </div>
+      <div class="search-feedback-actions">
+        <button class="app-button app-button-primary" type="button" (click)="searchManuallyFromSeriesContext()">
+          <app-icon name="search" [size]="18" [decorative]="true" />
+          Buscar manualmente
+        </button>
+        <button class="app-button app-button-secondary" type="button" (click)="leaveSeriesDownloadSearch()">
+          <app-icon name="back" [size]="18" [decorative]="true" />
+          Volver
+        </button>
+      </div>
+    </section>
+  } @else if (!searchResults.length) {
+    <app-empty-state
+      title="No hemos encontrado resultados para esa busqueda."
+      message="Prueba con otro nombre."
+    />
+  } @else {
+    <section class="app-section">
+      <div class="app-section-header">
+        <div>
+          <p class="app-kicker">{{ embeddedMode && isSeriesDownloadContext ? 'Versiones' : 'Resultados' }}</p>
+          <h2 class="app-main-title">{{ embeddedMode && isSeriesDownloadContext ? 'Elige una version' : 'Elige una serie' }}</h2>
+        </div>
+        <p class="metadata-inline">
+          <span>{{ searchResults.length }} resultados</span>
+        </p>
+      </div>
+
+      @if (onlyPartialResults) {
+        <div class="search-notice">
+          <p>Hemos encontrado resultados, pero parecen incompletos.</p>
+          <p class="app-muted">Puedes probar con otro nombre o revisar mas tarde.</p>
+        </div>
+      }
+
+      <div class="search-results-list">
+        @for (result of searchResults; track result.manga.id) {
+          <article class="search-result-row">
+            <button class="search-result-button" type="button" (click)="viewChapters(result)" [disabled]="isResultLoading(result)">
+              <div class="search-result-cover app-cover">
+                @if (result.thumbnailObjectUrl) {
+                  <img [src]="result.thumbnailObjectUrl" [alt]="'Portada de ' + result.manga.title" loading="lazy" decoding="async" />
+                } @else {
+                  <div class="app-cover-placeholder search-result-placeholder">
+                    <span>{{ result.thumbnailFailed ? 'SIN PORTADA' : resultPlaceholderLabel(result) }}</span>
+                  </div>
+                }
+              </div>
+
+              <div class="search-result-copy">
+                <div class="search-result-heading">
+                  <h3>{{ result.manga.title }}</h3>
+                  @if (result.isPartial) {
+                    <span class="status-text status-text--progress">{{ partialBadgeLabel(result) }}</span>
+                  }
+                </div>
+                <p>{{ chapterCountLabel(result) }}</p>
+                @if (result.sourceName) {
+                  <p class="search-result-source">Disponible en {{ result.sourceName }}</p>
+                }
+                <span class="search-result-action">
+                  {{ resultButtonLabel(result) }}
+                </span>
+              </div>
+            </button>
+          </article>
+        }
+      </div>
+    </section>
+  }
+
+  @if (rangeDialogOpen) {
+    <app-dialog
+      title="Elegir rango"
+      description="Elige desde que capitulo hasta cual quieres descargar."
+      closeLabel="Cerrar"
+      (closed)="closeRangeDialog()"
+    >
+      <form class="dialog-range-form" [formGroup]="rangeForm" (ngSubmit)="downloadRange()">
+        <div class="dialog-range-grid">
+          <label class="app-label">
+            <span class="app-label-text">Desde</span>
+            <input class="app-input" type="number" step="0.1" formControlName="fromChapter" placeholder="Ej. 1" />
+          </label>
+
+          <label class="app-label">
+            <span class="app-label-text">Hasta</span>
+            <input class="app-input" type="number" step="0.1" formControlName="toChapter" placeholder="Ej. 25" />
+          </label>
+        </div>
+
+        <div class="dialog-range-summary" aria-live="polite">
+          <p class="app-kicker">Resumen</p>
+          <strong>{{ rangeSelectionSummary() }}</strong>
+        </div>
+
+        @if (rangeError) {
+          <p class="error-text">{{ rangeError }}</p>
+        }
+
+        <div class="dialog-actions">
+          <button class="app-button app-button-secondary" type="button" (click)="closeRangeDialog()" [disabled]="bulkDownloadLoading">
+            Cancelar
+          </button>
+          <button class="app-button app-button-primary" type="submit" [disabled]="!canSubmitRange()">
+            <app-icon name="download" [size]="18" [decorative]="true" />
+            {{ bulkDownloadLoading ? 'Enviando descarga...' : 'Descargar rango' }}
+          </button>
+        </div>
+      </form>
+    </app-dialog>
+  }
+
+  @if (largeDownloadDialogOpen) {
+    <app-dialog
+      [title]="largeDownloadDialogTitle()"
+      [description]="largeDownloadDialogDescription()"
+      closeLabel="Cerrar"
+      (closed)="closeLargeDownloadDialog()"
+    >
+      <div class="dialog-actions">
+        <button class="app-button app-button-secondary" type="button" (click)="closeLargeDownloadDialog()">
+          Cancelar
+        </button>
+        <button class="app-button app-button-primary" type="button" (click)="confirmLargeDownload()">
+          <app-icon name="download" [size]="18" [decorative]="true" />
+          {{ largeDownloadDialogButtonLabel() }}
+        </button>
+      </div>
+    </app-dialog>
+  }
+</section>

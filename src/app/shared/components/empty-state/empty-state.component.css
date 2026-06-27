@@ -1,0 +1,38 @@
+.empty-state-panel {
+  position: relative;
+  padding: 1.25rem;
+  border: 1px solid var(--app-border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-1);
+}
+
+.empty-state {
+  position: relative;
+  min-height: 250px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.9rem;
+  text-align: center;
+}
+
+.empty-state::before {
+  content: '';
+  width: 56px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent) 0%, rgba(110, 168, 255, 0.72) 100%);
+}
+
+.empty-state .app-page-subtitle {
+  max-width: 34ch;
+}
+
+:root[data-theme='light'] .empty-state-panel {
+  background: #fffaf3;
+  border-color: rgba(23, 19, 24, 0.12);
+}
+
+:root[data-theme='light'] .empty-state-panel .app-button-secondary {
+  background: #fff8f0;
+}

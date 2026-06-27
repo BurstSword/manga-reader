@@ -1,0 +1,75 @@
+<section class="app-page library-page">
+  <header class="library-head">
+    <div class="library-head-copy">
+      <p class="app-kicker">Biblioteca</p>
+      <h1 class="app-page-title">Biblioteca</h1>
+      <p class="app-page-subtitle">Tus series guardadas.</p>
+    </div>
+  </header>
+
+  <section class="toolbar library-toolbar">
+    <label class="library-search">
+      <span class="visually-hidden">Buscar en tu biblioteca</span>
+      <span class="library-search-icon" aria-hidden="true">
+        <app-icon name="search" [size]="16" [decorative]="true" />
+      </span>
+      <input class="app-input" type="text" [(ngModel)]="searchQuery" placeholder="Buscar en tu biblioteca" />
+    </label>
+
+    <div class="toolbar-actions library-toolbar-actions">
+      @if (!loading && !errorMessage && series.length) {
+        <p class="metadata-inline">
+          <span>{{ hasActiveSearch ? resultLabel : (series.length + ' series') }}</span>
+        </p>
+      }
+
+      <button class="icon-button icon-button--secondary library-refresh-button" type="button" (click)="loadLibrary()" aria-label="Recargar biblioteca">
+        <app-icon name="refresh" [size]="18" [decorative]="true" />
+      </button>
+    </div>
+  </section>
+
+  @if (loading) {
+    <div class="app-grid library-grid library-shelf-grid">
+      @for (item of [0, 1, 2, 3, 4, 5, 6, 7]; track item) {
+        <article class="library-skeleton">
+          <div class="app-cover app-skeleton app-skeleton-cover"></div>
+          <div class="library-skeleton-copy">
+            <div class="app-skeleton app-skeleton-line long"></div>
+            <div class="app-skeleton app-skeleton-line short"></div>
+          </div>
+        </article>
+      }
+    </div>
+  } @else if (errorMessage) {
+    <section class="library-feedback" role="alert">
+      <div>
+        <p class="app-kicker">Biblioteca</p>
+        <h2 class="app-main-title">No se pudo cargar la biblioteca.</h2>
+        <p class="error-text">{{ errorMessage }}</p>
+      </div>
+      <button class="app-button app-button-primary" type="button" (click)="loadLibrary()">
+        <app-icon name="refresh" [size]="18" [decorative]="true" />
+        Reintentar
+      </button>
+    </section>
+  } @else if (!series.length) {
+    <app-empty-state
+      title="Tu biblioteca esta esperando nuevas lecturas."
+      message="Busca una serie para empezar."
+      actionLabel="Buscar manga"
+      actionLink="/search-download"
+    />
+  } @else if (!filteredSeries.length) {
+    <app-empty-state
+      title="No encontramos ninguna serie."
+      message="Prueba con otro titulo o borra la busqueda."
+    />
+  } @else {
+    <div class="app-grid library-grid library-shelf-grid">
+      @for (item of filteredSeries; track item.id) {
+        <app-manga-card [series]="item" [coverUrl]="coverUrlFor(item.id)" />
+      }
+    </div>
+  }
+</section>

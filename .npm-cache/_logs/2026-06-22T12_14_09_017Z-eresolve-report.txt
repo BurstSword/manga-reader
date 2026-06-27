@@ -1,0 +1,64 @@
+'Log files:
+C:\Users\burst\Desktop\manga-stack\apps\manga-reader\.npm-cache\_logs\2026-06-22T12_14_09_017Z-debug-0.log
+
+# npm resolution error report
+
+While resolving: manga-reader@0.0.0
+Found: @angular/core@20.3.25
+node_modules/@angular/core
+  peerOptional @angular/core@"^20.0.0" from @angular/build@20.3.29
+  node_modules/@angular/build
+    dev @angular/build@"^20.3.4" from the root project
+  peer @angular/core@"20.3.25" from @angular/common@20.3.25
+  node_modules/@angular/common
+    peer @angular/common@"20.3.25" from @angular/forms@20.3.25
+    node_modules/@angular/forms
+      @angular/forms@"^20.3.0" from the root project
+    peer @angular/common@"20.3.25" from @angular/platform-browser@20.3.25
+    node_modules/@angular/platform-browser
+      peerOptional @angular/platform-browser@"^20.0.0" from @angular/build@20.3.29
+      node_modules/@angular/build
+        dev @angular/build@"^20.3.4" from the root project
+      peer @angular/platform-browser@"20.3.25" from @angular/forms@20.3.25
+      node_modules/@angular/forms
+        @angular/forms@"^20.3.0" from the root project
+      peer @angular/platform-browser@"20.3.25" from @angular/router@20.3.25
+      node_modules/@angular/router
+        @angular/router@"^20.3.0" from the root project
+      @angular/platform-browser@"^20.3.0" from the root project
+    peer @angular/common@"20.3.25" from @angular/router@20.3.25
+    node_modules/@angular/router
+      @angular/router@"^20.3.0" from the root project
+    @angular/common@"^20.3.0" from the root project
+  peer @angular/core@"20.3.25" from @angular/forms@20.3.25
+  node_modules/@angular/forms
+    @angular/forms@"^20.3.0" from the root project
+  peer @angular/core@"20.3.25" from @angular/platform-browser@20.3.25
+  node_modules/@angular/platform-browser
+    peerOptional @angular/platform-browser@"^20.0.0" from @angular/build@20.3.29
+    node_modules/@angular/build
+      dev @angular/build@"^20.3.4" from the root project
+    peer @angular/platform-browser@"20.3.25" from @angular/forms@20.3.25
+    node_modules/@angular/forms
+      @angular/forms@"^20.3.0" from the root project
+    peer @angular/platform-browser@"20.3.25" from @angular/router@20.3.25
+    node_modules/@angular/router
+      @angular/router@"^20.3.0" from the root project
+    @angular/platform-browser@"^20.3.0" from the root project
+  peer @angular/core@"20.3.25" from @angular/router@20.3.25
+  node_modules/@angular/router
+    @angular/router@"^20.3.0" from the root project
+  @angular/core@"^20.3.0" from the root project
+
+Could not resolve dependency:
+@angular/service-worker@"20.3.0" from the root project
+
+Conflicting peer dependency: @angular/core@20.3.0
+node_modules/@angular/core
+  peer @angular/core@"20.3.0" from @angular/service-worker@20.3.0
+  node_modules/@angular/service-worker
+    @angular/service-worker@"20.3.0" from the root project
+
+Fix the upstream dependency conflict, or retry
+this command with --force or --legacy-peer-deps
+to accept an incorrect (and potentially broken) dependency resolution.

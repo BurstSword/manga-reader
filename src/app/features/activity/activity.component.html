@@ -1,0 +1,157 @@
+<section class="app-page">
+  <section class="app-page-header">
+    <div class="app-page-header-row">
+      <div>
+        <p class="app-kicker">Descargas</p>
+        <h1 class="app-page-title">Descargas</h1>
+        <p class="app-page-subtitle">Sigue el estado de tus descargas.</p>
+      </div>
+
+      @if (hasItems()) {
+        <div class="app-actions">
+          <button class="app-button app-button-secondary section-action" type="button" [disabled]="isRefreshing()" (click)="refreshAll()">
+            <app-icon name="refresh" [size]="18" [decorative]="true" />
+            {{ isRefreshing() ? 'Comprobando...' : 'Comprobar ahora' }}
+          </button>
+          <button class="app-button app-button-secondary section-action" type="button" (click)="openClearHistoryDialog()">
+            <app-icon name="close" [size]="18" [decorative]="true" />
+            Limpiar historial
+          </button>
+        </div>
+      }
+    </div>
+  </section>
+
+  @if (!hasItems()) {
+    <app-empty-state
+      title="No hay descargas recientes."
+      message="Cuando descargues capitulos, apareceran aqui."
+      actionLabel="Buscar manga"
+      actionLink="/search-download"
+    />
+  } @else {
+    @if (queueSummary().count) {
+      <section class="activity-summary-strip" aria-live="polite">
+        <div>
+          <p class="app-kicker">En curso</p>
+          <strong>{{ queueSummary().count }} descargas en marcha</strong>
+          <p class="app-muted">{{ queueSummaryText() }}</p>
+        </div>
+      </section>
+    }
+
+    @if (activeItems().length) {
+      <section class="activity-group">
+        <div class="activity-group-header">
+          <p class="app-kicker">En curso</p>
+        </div>
+
+        <section class="activity-feed" aria-live="polite">
+          @for (item of activeItems(); track item.id) {
+            <article class="activity-entry">
+              <div class="activity-entry-content">
+                <div class="activity-entry-copy">
+                  <div class="activity-entry-meta">
+                    <span class="status-text">{{ chapterCountLabel(item) }}</span>
+                    <span class="activity-time">{{ relativeTime(item.updatedAt || item.createdAt) }}</span>
+                  </div>
+
+                  <h2 class="app-main-title">{{ item.mangaTitle }}</h2>
+
+                  <div class="activity-status" [ngClass]="statusClass(item)">
+                    <strong>{{ statusLabel(item) }}</strong>
+                    <span>{{ statusMessage(item) }}</span>
+                  </div>
+                </div>
+
+                <div class="activity-entry-actions">
+                  @if (isPrimaryActionAvailable(item)) {
+                    <button
+                      class="app-button app-button-primary"
+                      type="button"
+                      [disabled]="isProcessing(item)"
+                      (click)="handlePrimaryAction(item)"
+                    >
+                      <app-icon [name]="primaryActionIcon(item)" [size]="18" [decorative]="true" />
+                      {{ isProcessing(item) ? 'Comprobando...' : primaryActionLabel(item) }}
+                    </button>
+                  }
+
+                  <button class="activity-dismiss" type="button" (click)="clearActivity(item.id)">
+                    Quitar
+                  </button>
+                </div>
+              </div>
+            </article>
+          }
+        </section>
+      </section>
+    }
+
+    @if (recentItems().length) {
+      <section class="activity-group">
+        <div class="activity-group-header">
+          <p class="app-kicker">Recientes</p>
+        </div>
+
+        <section class="activity-feed" aria-live="polite">
+          @for (item of recentItems(); track item.id) {
+            <article class="activity-entry">
+              <div class="activity-entry-content">
+                <div class="activity-entry-copy">
+                  <div class="activity-entry-meta">
+                    <span class="status-text">{{ chapterCountLabel(item) }}</span>
+                    <span class="activity-time">{{ relativeTime(item.updatedAt || item.createdAt) }}</span>
+                  </div>
+
+                  <h2 class="app-main-title">{{ item.mangaTitle }}</h2>
+
+                  <div class="activity-status" [ngClass]="statusClass(item)">
+                    <strong>{{ statusLabel(item) }}</strong>
+                    <span>{{ statusMessage(item) }}</span>
+                  </div>
+                </div>
+
+                <div class="activity-entry-actions">
+                  @if (isPrimaryActionAvailable(item)) {
+                    <button
+                      class="app-button app-button-secondary"
+                      type="button"
+                      [disabled]="isProcessing(item)"
+                      (click)="handlePrimaryAction(item)"
+                    >
+                      <app-icon [name]="primaryActionIcon(item)" [size]="18" [decorative]="true" />
+                      {{ isProcessing(item) ? 'Comprobando...' : primaryActionLabel(item) }}
+                    </button>
+                  }
+
+                  <button class="activity-dismiss" type="button" (click)="clearActivity(item.id)">
+                    Quitar
+                  </button>
+                </div>
+              </div>
+            </article>
+          }
+        </section>
+      </section>
+    }
+  }
+</section>
+
+@if (clearHistoryDialogOpen()) {
+  <app-dialog
+    title="Limpiar historial"
+    description="Se quitaran las entradas recientes de actividad. Tu biblioteca no se toca."
+    closeLabel="Cancelar"
+    (closed)="closeClearHistoryDialog()"
+  >
+    <div class="activity-dialog-actions">
+      <button class="app-button app-button-secondary" type="button" (click)="closeClearHistoryDialog()">
+        Volver
+      </button>
+      <button class="app-button app-button-primary" type="button" (click)="confirmClearHistory()">
+        Limpiar
+      </button>
+    </div>
+  </app-dialog>
+}

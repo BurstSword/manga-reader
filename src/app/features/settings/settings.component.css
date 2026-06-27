@@ -1,0 +1,198 @@
+.settings-page {
+  max-width: 34rem;
+  gap: 1.8rem;
+}
+
+.settings-header {
+  align-items: center;
+}
+
+.settings-stack {
+  display: grid;
+  gap: 2rem;
+}
+
+.settings-block {
+  display: grid;
+  gap: 1rem;
+}
+
+.settings-section-head {
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--app-border);
+}
+
+.settings-card {
+  display: grid;
+  gap: 1.2rem;
+  padding: 1.5rem;
+  border: 1px solid var(--app-border);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.014), transparent 22%),
+    rgba(30, 32, 32, 0.98);
+}
+
+.settings-copy {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.settings-account {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+}
+
+.settings-avatar {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
+  background: rgba(92, 95, 109, 0.72);
+  color: var(--app-text);
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.settings-account-copy {
+  display: grid;
+  gap: 0.22rem;
+}
+
+.theme-option-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.theme-option {
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.8rem;
+  min-height: 120px;
+  padding: 1rem 0.8rem;
+  border: 1px solid rgba(69, 71, 75, 0.92);
+  border-radius: var(--radius-md);
+  background: rgba(24, 26, 31, 0.94);
+  color: var(--app-text);
+  cursor: pointer;
+  transition:
+    transform var(--motion-fast) var(--motion-ease),
+    border-color var(--motion-fast) var(--motion-ease),
+    background-color var(--motion-fast) var(--motion-ease);
+}
+
+.theme-option:hover,
+.theme-option:focus-visible {
+  transform: translateY(-1px);
+  border-color: rgba(143, 144, 149, 0.9);
+}
+
+.theme-option.is-selected {
+  background: rgba(69, 71, 75, 0.38);
+  box-shadow: inset 0 0 0 1px rgba(195, 198, 207, 0.28);
+}
+
+.theme-option__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  color: currentColor;
+}
+
+.theme-option__label {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.settings-status-list {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.settings-status-list .error-text {
+  margin: 0;
+}
+
+.settings-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid rgba(69, 71, 75, 0.92);
+  border-radius: var(--radius-md);
+  background: rgba(24, 26, 31, 0.94);
+}
+
+.settings-status-row span {
+  color: var(--app-text-muted);
+}
+
+.settings-status-row strong {
+  color: var(--app-text);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-align: right;
+}
+
+.settings-logout {
+  margin-left: 0;
+}
+
+:host-context([data-theme='light']) .settings-card {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.62), transparent 22%),
+    #fffaf3;
+  border-color: rgba(23, 19, 24, 0.12);
+}
+
+:host-context([data-theme='light']) .settings-avatar {
+  background: rgba(103, 109, 127, 0.16);
+  color: var(--text-primary);
+}
+
+:host-context([data-theme='light']) .theme-option,
+:host-context([data-theme='light']) .settings-status-row {
+  background: rgba(252, 246, 238, 0.96);
+  border-color: rgba(23, 19, 24, 0.12);
+}
+
+:host-context([data-theme='light']) .settings-account-copy .app-page-subtitle,
+:host-context([data-theme='light']) .settings-copy .app-page-subtitle,
+:host-context([data-theme='light']) .settings-status-row span {
+  color: var(--text-secondary);
+}
+
+:host-context([data-theme='light']) .settings-status-row strong,
+:host-context([data-theme='light']) .settings-card .app-main-title,
+:host-context([data-theme='light']) .theme-option {
+  color: var(--text-primary);
+}
+
+:host-context([data-theme='light']) .theme-option.is-selected {
+  background: rgba(217, 67, 82, 0.08);
+  border-color: rgba(217, 67, 82, 0.24);
+  box-shadow: inset 0 0 0 1px rgba(217, 67, 82, 0.12);
+}
+
+:host-context([data-theme='light']) .settings-card .app-button-secondary {
+  background: #fff8f0;
+}
+
+@media (max-width: 719px) {
+  .theme-option-grid {
+    gap: 0.85rem;
+  }
+
+  .settings-card .app-button {
+    width: 100%;
+  }
+}

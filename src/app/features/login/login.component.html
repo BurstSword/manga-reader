@@ -1,0 +1,53 @@
+<section class="app-page login-page">
+  <header class="login-brand-header">
+    <div class="login-brand-mark-wrap" aria-hidden="true">
+      <span class="login-brand-moon"></span>
+    </div>
+
+    <h1 class="nr-wordmark login-wordmark">
+      <span>Nights</span>
+      <span class="login-wordmark-accent">Reader</span>
+    </h1>
+
+    <p class="login-brand-subtitle">Tu biblioteca nocturna de manga</p>
+  </header>
+
+  <article class="login-panel">
+    <div class="login-panel-inner">
+      <form class="login-form" [formGroup]="loginForm" (ngSubmit)="submit()">
+        <label class="app-label">
+          <span class="app-label-text">Correo Electrónico</span>
+          <input class="app-input" type="email" formControlName="email" placeholder="nombre@ejemplo.com" />
+        </label>
+
+        <label class="app-label">
+          <span class="app-label-text">Contraseña</span>
+          <input class="app-input" type="password" formControlName="password" placeholder="••••••••" />
+        </label>
+
+        <p class="login-secondary-copy">¿Has olvidado tu contraseña?</p>
+
+        @if (errorMessage) {
+          <p class="error-text">{{ errorMessage }}</p>
+        }
+
+        <button class="app-button app-button-primary login-submit" type="submit" [disabled]="isSubmitting">
+          <span>{{ isSubmitting ? 'Entrando...' : 'Entrar' }}</span>
+          <app-icon name="next" [size]="18" [decorative]="true" />
+        </button>
+      </form>
+
+      <footer class="login-panel-footer">
+        <p>¿No tienes cuenta? <strong>Regístrate aquí</strong></p>
+      </footer>
+    </div>
+  </article>
+
+  <div class="login-footer-ornament" aria-hidden="true">
+    <span class="login-footer-line"></span>
+    <span class="login-footer-icon">
+      <app-icon name="book" [size]="18" [decorative]="true" />
+    </span>
+    <span class="login-footer-line"></span>
+  </div>
+</section>

@@ -1,0 +1,268 @@
+.app-page-header {
+  gap: 0.9rem;
+}
+
+.activity-summary-strip {
+  padding: 1rem 1.05rem;
+  border: 1px solid var(--app-border);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.014), transparent 24%),
+    rgba(30, 32, 32, 0.98);
+  animation: fade-slide-up 200ms var(--motion-ease);
+}
+
+.activity-summary-strip div {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.activity-summary-strip strong {
+  font-size: 1rem;
+}
+
+.activity-summary-strip p {
+  margin: 0;
+}
+
+.activity-group {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.activity-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.activity-feed {
+  display: grid;
+  gap: 0.9rem;
+  border-top: 0;
+}
+
+.activity-entry {
+  animation: fade-slide-up 220ms var(--motion-ease);
+}
+
+.activity-entry-content {
+  display: grid;
+  gap: 1rem;
+  padding: 1.15rem;
+  border: 1px solid rgba(69, 71, 75, 0.92);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.014), transparent 22%),
+    rgba(30, 32, 32, 0.98);
+  color: var(--app-text);
+}
+
+.activity-entry-copy {
+  display: grid;
+  gap: 1rem;
+}
+
+.activity-entry-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.activity-time {
+  color: var(--app-text-soft);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+
+.activity-status {
+  display: grid;
+  gap: 0.28rem;
+  padding: 0.1rem 0 0.1rem 0.9rem;
+  border: 0;
+  border-left: 2px solid rgba(69, 71, 75, 0.92);
+  border-radius: 0;
+  background: transparent;
+  transition:
+    border-color var(--motion-fast) var(--motion-ease),
+    transform var(--motion-fast) var(--motion-ease);
+}
+
+.activity-entry:hover .activity-status,
+.activity-entry:focus-within .activity-status {
+  border-color: var(--app-border-strong);
+}
+
+.activity-status strong,
+.activity-status span {
+  margin: 0;
+}
+
+.activity-status strong {
+  font-size: 0.76rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.activity-status span {
+  color: var(--app-text-muted);
+  line-height: 1.55;
+}
+
+.activity-status--pending {
+  border-left-color: rgba(140, 160, 191, 0.4);
+}
+
+.activity-status--checking {
+  border-left-color: rgba(226, 184, 92, 0.5);
+}
+
+.activity-status--available {
+  border-left-color: rgba(99, 210, 151, 0.5);
+}
+
+.activity-status--warning {
+  border-left-color: rgba(226, 184, 92, 0.55);
+}
+
+.activity-status--error {
+  border-left-color: rgba(255, 90, 102, 0.56);
+}
+
+.activity-entry-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.activity-dismiss {
+  min-height: 44px;
+  padding: 0.55rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--app-text-muted);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    color var(--motion-fast) var(--motion-ease),
+    transform var(--motion-fast) var(--motion-ease);
+}
+
+.activity-dismiss:hover,
+.activity-dismiss:focus-visible {
+  color: var(--app-text);
+  transform: translateY(-1px);
+}
+
+.activity-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+:host-context([data-theme='light']) .activity-summary-strip {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.68), transparent 24%),
+    #fffaf3;
+  border-color: rgba(23, 19, 24, 0.12);
+  color: var(--app-text);
+}
+
+:host-context([data-theme='light']) .activity-entry-content {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.68), transparent 24%),
+    #fffaf3;
+  border-color: rgba(23, 19, 24, 0.14);
+  color: var(--app-text);
+}
+
+:host-context([data-theme='light']) .activity-entry:hover .activity-entry-content,
+:host-context([data-theme='light']) .activity-entry:focus-within .activity-entry-content {
+  border-color: rgba(23, 19, 24, 0.22);
+}
+
+:host-context([data-theme='light']) .activity-time {
+  color: var(--app-text-muted);
+}
+
+:host-context([data-theme='light']) .activity-status {
+  border-left-color: rgba(23, 19, 24, 0.18);
+}
+
+:host-context([data-theme='light']) .activity-entry:hover .activity-status,
+:host-context([data-theme='light']) .activity-entry:focus-within .activity-status {
+  border-left-color: rgba(23, 19, 24, 0.3);
+}
+
+:host-context([data-theme='light']) .activity-status span {
+  color: var(--app-text-muted);
+}
+
+:host-context([data-theme='light']) .activity-status--pending {
+  border-left-color: rgba(93, 83, 81, 0.35);
+}
+
+:host-context([data-theme='light']) .activity-status--checking {
+  border-left-color: rgba(184, 132, 37, 0.58);
+}
+
+:host-context([data-theme='light']) .activity-status--available {
+  border-left-color: rgba(47, 159, 104, 0.5);
+}
+
+:host-context([data-theme='light']) .activity-status--warning {
+  border-left-color: rgba(184, 132, 37, 0.62);
+}
+
+:host-context([data-theme='light']) .activity-status--error {
+  border-left-color: rgba(212, 63, 79, 0.56);
+}
+
+:host-context([data-theme='light']) .activity-dismiss {
+  color: var(--app-text-muted);
+}
+
+:host-context([data-theme='light']) .activity-dismiss:hover,
+:host-context([data-theme='light']) .activity-dismiss:focus-visible {
+  color: var(--app-text);
+}
+
+:host-context([data-theme='light']) .activity-entry-actions .app-button:not(.app-button-primary) {
+  background: #fffaf3;
+  border-color: rgba(23, 19, 24, 0.14);
+  color: var(--app-text);
+}
+
+:host-context([data-theme='light']) .activity-entry-actions .app-button:not(.app-button-primary):hover,
+:host-context([data-theme='light']) .activity-entry-actions .app-button:not(.app-button-primary):focus-visible {
+  border-color: rgba(23, 19, 24, 0.24);
+  background: #f7eee4;
+}
+
+@media (max-width: 859px) {
+  .activity-entry-actions {
+    width: 100%;
+  }
+
+  .activity-entry-actions .app-button {
+    flex: 1 1 100%;
+  }
+}
+
+@media (min-width: 860px) {
+  .activity-entry-content {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .activity-entry-actions {
+    justify-content: flex-end;
+  }
+}

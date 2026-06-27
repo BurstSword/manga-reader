@@ -1,0 +1,32 @@
+<div class="app-dialog-backdrop" (click)="handleBackdropClick($event)">
+  <section
+    class="app-dialog-panel"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-labelledby]="titleId"
+    (click)="$event.stopPropagation()"
+  >
+    <header class="app-dialog-header">
+      <div class="app-dialog-copy">
+        <h2 [id]="titleId">{{ title }}</h2>
+        @if (description) {
+          <p class="app-muted">{{ description }}</p>
+        }
+      </div>
+
+      <button
+        #closeButton
+        class="app-button app-button-secondary app-dialog-close"
+        type="button"
+        [attr.aria-label]="closeLabel"
+        (click)="close()"
+      >
+        {{ closeLabel }}
+      </button>
+    </header>
+
+    <div class="app-dialog-body">
+      <ng-content></ng-content>
+    </div>
+  </section>
+</div>

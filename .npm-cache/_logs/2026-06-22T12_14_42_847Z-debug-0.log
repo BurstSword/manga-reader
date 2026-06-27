@@ -1,0 +1,49 @@
+0 verbose cli C:\Program Files\nodejs\node.exe C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@10.9.3
+2 info using node@v22.20.0
+3 silly config load:file:C:\Program Files\nodejs\node_modules\npm\npmrc
+4 silly config load:file:C:\Users\burst\Desktop\manga-stack\apps\manga-reader\.npmrc
+5 silly config load:file:C:\Users\burst\.npmrc
+6 silly config load:file:C:\Users\burst\AppData\Roaming\npm\etc\npmrc
+7 verbose title npm pack @angular/service-worker@20.3.25
+8 verbose argv "pack" "@angular/service-worker@20.3.25"
+9 verbose logfile logs-max:10 dir:C:\Users\burst\Desktop\manga-stack\apps\manga-reader\.npm-cache\_logs\2026-06-22T12_14_42_847Z-
+10 verbose logfile C:\Users\burst\Desktop\manga-stack\apps\manga-reader\.npm-cache\_logs\2026-06-22T12_14_42_847Z-debug-0.log
+11 silly logfile done cleaning log files
+12 http fetch GET 200 https://registry.npmjs.org/@angular%2fservice-worker 309ms (cache miss)
+13 http cache https://registry.npmjs.org/@angular%2fservice-worker 7ms (cache hit)
+14 http cache https://registry.npmjs.org/@angular/service-worker/-/service-worker-20.3.25.tgz 0ms (cache hit)
+15 silly tarball no local data for https://registry.npmjs.org/@angular/service-worker/-/service-worker-20.3.25.tgz. Extracting by manifest.
+16 http fetch GET 200 https://registry.npmjs.org/@angular/service-worker/-/service-worker-20.3.25.tgz 39ms (cache miss)
+17 notice
+18 notice 📦  @angular/service-worker@20.3.25
+19 notice Tarball Contents
+20 notice 1.1kB LICENSE
+20 notice 290B README.md
+20 notice 2.1kB config/index.d.ts
+20 notice 11.5kB config/schema.json
+20 notice 9.1kB fesm2022/config.mjs
+20 notice 18.5kB fesm2022/config.mjs.map
+20 notice 30.8kB fesm2022/service-worker.mjs
+20 notice 48.5kB fesm2022/service-worker.mjs.map
+20 notice 19.9kB index.d.ts
+20 notice 12.7kB ngsw-config.js
+20 notice 84.7kB ngsw-worker.js
+20 notice 1.7kB package.json
+20 notice 785B safety-worker.js
+21 notice Tarball Details
+22 notice name: @angular/service-worker
+23 notice version: 20.3.25
+24 notice filename: angular-service-worker-20.3.25.tgz
+25 notice package size: 57.8 kB
+26 notice unpacked size: 241.8 kB
+27 notice shasum: 7ed3309328630656cc40c2ae61d6597ae55f1e71
+28 notice integrity: sha512-E9fS9/dukaoOa[...]Mu2yy3+mznjGQ==
+29 notice total files: 13
+30 notice
+31 verbose cwd C:\Users\burst\Desktop\manga-stack\apps\manga-reader
+32 verbose os Windows_NT 10.0.26200
+33 verbose node v22.20.0
+34 verbose npm  v10.9.3
+35 verbose exit 0
+36 info ok

@@ -1,0 +1,176 @@
+<section class="app-page home-page">
+  <header class="home-topbar">
+    <div class="home-topbar-copy">
+      <h1>Tu noche de lectura</h1>
+    </div>
+
+    <div class="home-topbar-actions">
+      <a class="icon-button icon-button--ghost" routerLink="/search-download" aria-label="Buscar manga">
+        <app-icon name="search" [size]="18" [decorative]="true" />
+      </a>
+    </div>
+  </header>
+
+  @if (!isOnline()) {
+    <section class="home-status-strip" role="status">
+      <app-icon name="alert" [size]="16" [decorative]="true" />
+      <span>Estas sin conexion. Algunas secciones pueden tardar en actualizarse.</span>
+    </section>
+  }
+
+  <section class="app-section">
+    <div class="app-section-header">
+      <div>
+        <h2 class="app-main-title">Continuar leyendo</h2>
+        <p class="app-muted">Retoma justo el capitulo donde te quedaste.</p>
+      </div>
+    </div>
+
+    @if (onDeckLoading) {
+      <section class="continue-feature continue-feature--skeleton">
+        <div class="continue-feature-cover app-cover app-skeleton app-skeleton-cover"></div>
+        <div class="continue-feature-copy">
+          <div class="app-skeleton app-skeleton-line short"></div>
+          <div class="app-skeleton app-skeleton-line long"></div>
+          <div class="app-skeleton app-skeleton-line medium"></div>
+        </div>
+      </section>
+    } @else if (onDeckError) {
+      <section class="home-feedback-strip" role="alert">
+        <div>
+          <p class="app-kicker">Lectura</p>
+          <h2 class="app-main-title">No se pudo cargar tu progreso.</h2>
+          <p class="error-text">{{ onDeckError }}</p>
+        </div>
+        <button class="app-button app-button-primary" type="button" (click)="loadOnDeckBooks()">
+          <app-icon name="refresh" [size]="18" [decorative]="true" />
+          Reintentar
+        </button>
+      </section>
+    } @else if (!hasReadingInProgress) {
+      <app-empty-state
+        title="No hay lectura en curso."
+        message="Busca un manga para empezar."
+        actionLabel="Buscar manga"
+        actionLink="/search-download"
+      />
+    } @else {
+      @if (primaryContinueBook; as book) {
+        <section class="continue-feature">
+          <a
+            class="continue-feature-link"
+            [routerLink]="['/reader', book.id]"
+            [state]="book.seriesId ? { seriesId: book.seriesId } : undefined"
+          >
+            <div class="continue-feature-cover app-cover">
+              @if (continueCoverUrl(book); as cover) {
+                <img [src]="cover" [alt]="'Portada de ' + (book.seriesTitle || book.name)" loading="lazy" decoding="async" />
+              } @else {
+                <div class="app-cover-placeholder continue-feature-placeholder" aria-hidden="true">
+                  <span>{{ (book.seriesTitle || book.name).slice(0, 1) }}</span>
+                </div>
+              }
+            </div>
+
+            <div class="continue-feature-copy">
+              <p class="app-kicker">{{ book.readProgress?.page ? 'Capitulo listo' : 'Tu lectura' }}</p>
+              <h2>{{ book.name || book.metadata?.title || 'Capitulo sin titulo' }}</h2>
+              <div class="continue-feature-meta-row">
+                <p class="continue-feature-meta">{{ continueMeta(book) }}</p>
+                @if (book.readProgress?.page) {
+                  <span class="status-text status-text--progress">p. {{ book.readProgress?.page }}</span>
+                }
+              </div>
+            </div>
+          </a>
+
+          <div class="continue-feature-actions">
+            <a
+              class="app-button app-button-primary"
+              [routerLink]="['/reader', book.id]"
+              [state]="book.seriesId ? { seriesId: book.seriesId } : undefined"
+            >
+              <app-icon name="continue" [size]="18" [decorative]="true" />
+              Continuar
+            </a>
+          </div>
+        </section>
+      }
+    }
+  </section>
+
+  @if (recentReadingBooks.length) {
+    <section class="app-section">
+      <div class="app-section-header">
+        <div>
+          <h2 class="app-main-title">Ultimas lecturas</h2>
+          <p class="app-muted">Tus capitulos recientes, listos para volver a abrir.</p>
+        </div>
+      </div>
+
+      <div class="continue-inline-list">
+        @for (book of recentReadingBooks; track book.id) {
+          <a
+            class="continue-inline-card"
+            [routerLink]="['/reader', book.id]"
+            [state]="book.seriesId ? { seriesId: book.seriesId } : undefined"
+          >
+            <div class="continue-inline-cover app-cover">
+              @if (continueCoverUrl(book); as cover) {
+                <img [src]="cover" [alt]="'Portada de ' + (book.seriesTitle || book.name)" loading="lazy" decoding="async" />
+              } @else {
+                <div class="app-cover-placeholder continue-inline-placeholder" aria-hidden="true">
+                  <span>{{ (book.seriesTitle || book.name).slice(0, 1) }}</span>
+                </div>
+              }
+            </div>
+            <div class="continue-inline-copy">
+              <strong>{{ book.seriesTitle || book.name }}</strong>
+              <span>{{ continueMeta(book) }}</span>
+            </div>
+          </a>
+        }
+      </div>
+    </section>
+  }
+
+  <section class="app-section">
+    <div class="app-section-header">
+        <div>
+          <h2 class="app-main-title">Tu biblioteca</h2>
+          <p class="app-muted">Las ultimas series que ya tienes listas para leer.</p>
+        </div>
+      <a class="app-button app-button-secondary" routerLink="/library">
+        <app-icon name="library" [size]="18" [decorative]="true" />
+        Ver biblioteca
+      </a>
+    </div>
+
+    @if (shelfLoading) {
+      <div class="app-grid library-grid home-library-grid">
+        @for (item of shelfSkeletons; track item) {
+          <article class="library-card-skeleton">
+            <div class="app-cover app-skeleton app-skeleton-cover"></div>
+            <div class="library-card-skeleton-copy">
+              <div class="app-skeleton app-skeleton-line long"></div>
+              <div class="app-skeleton app-skeleton-line short"></div>
+            </div>
+          </article>
+        }
+      </div>
+    } @else if (featuredSeries.length) {
+      <div class="app-grid library-grid home-library-grid">
+        @for (series of featuredSeries; track series.id) {
+          <app-manga-card [series]="series" [coverUrl]="coverUrlFor(series.id)" />
+        }
+      </div>
+    } @else {
+      <app-empty-state
+        title="Tu biblioteca esta esperando nuevas lecturas."
+        message="Busca una serie y descarga algunos capitulos para empezar."
+        actionLabel="Buscar manga"
+        actionLink="/search-download"
+      />
+    }
+  </section>
+</section>

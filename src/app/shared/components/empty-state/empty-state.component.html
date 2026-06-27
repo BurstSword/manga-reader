@@ -1,0 +1,11 @@
+<section class="surface surface-elevated empty-state-panel">
+  <div class="empty-state">
+    <p class="app-kicker">Nada por ahora</p>
+    <h2 class="app-main-title">{{ title() }}</h2>
+    <p class="app-page-subtitle">{{ message() }}</p>
+
+    @if (actionLabel() && actionLink()) {
+      <a class="app-button app-button-secondary" [routerLink]="actionLink()">{{ actionLabel() }}</a>
+    }
+  </div>
+</section>

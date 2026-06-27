@@ -1,0 +1,45 @@
+<svg
+  viewBox="0 0 24 24"
+  fill="none"
+  [attr.width]="size"
+  [attr.height]="size"
+  stroke="currentColor"
+  stroke-width="1.9"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  [attr.aria-hidden]="decorative ? 'true' : null"
+  [attr.role]="decorative ? null : 'img'"
+  focusable="false"
+>
+  @for (path of icon.paths ?? []; track path) {
+    <path [attr.d]="path"></path>
+  }
+
+  @for (polyline of icon.polylines ?? []; track polyline) {
+    <polyline [attr.points]="polyline"></polyline>
+  }
+
+  @for (line of icon.lines ?? []; track $index) {
+    <line
+      [attr.x1]="line.x1"
+      [attr.y1]="line.y1"
+      [attr.x2]="line.x2"
+      [attr.y2]="line.y2"
+    ></line>
+  }
+
+  @for (circle of icon.circles ?? []; track $index) {
+    <circle [attr.cx]="circle.cx" [attr.cy]="circle.cy" [attr.r]="circle.r"></circle>
+  }
+
+  @for (rect of icon.rects ?? []; track $index) {
+    <rect
+      [attr.x]="rect.x"
+      [attr.y]="rect.y"
+      [attr.width]="rect.width"
+      [attr.height]="rect.height"
+      [attr.rx]="rect.rx ?? 0"
+      [attr.ry]="rect.ry ?? rect.rx ?? 0"
+    ></rect>
+  }
+</svg>

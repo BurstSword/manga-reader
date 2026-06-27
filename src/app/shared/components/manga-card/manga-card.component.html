@@ -1,0 +1,24 @@
+<article class="manga-card">
+  <a class="manga-card-link" [routerLink]="['/series', series().id]" [state]="{ seriesId: series().id }">
+    <div class="manga-card-poster app-cover">
+      @if (coverUrl()) {
+        <img [src]="coverUrl()" [alt]="'Portada de ' + series().name" loading="lazy" decoding="async" />
+      } @else {
+        <div class="app-cover-placeholder manga-card-placeholder" aria-hidden="true">
+          <span>{{ coverInitials() }}</span>
+        </div>
+      }
+
+      @if (progressLabel(); as progress) {
+        <div class="manga-card-progress">
+          <span class="status-text status-text--progress manga-card-progress-text">{{ progress }}</span>
+        </div>
+      }
+    </div>
+
+    <div class="manga-card-copy">
+      <h3>{{ series().name }}</h3>
+      <p class="manga-card-meta">{{ metaLine() }}</p>
+    </div>
+  </a>
+</article>

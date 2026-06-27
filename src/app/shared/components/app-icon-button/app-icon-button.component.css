@@ -1,0 +1,7 @@
+:host {
+  display: inline-flex;
+}
+
+:host(.full-width) .icon-button {
+  width: 100%;
+}

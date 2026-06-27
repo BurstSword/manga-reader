@@ -1,0 +1,81 @@
+0 verbose cli C:\Program Files\nodejs\node.exe C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@10.9.3
+2 info using node@v22.20.0
+3 silly config load:file:C:\Program Files\nodejs\node_modules\npm\npmrc
+4 silly config load:file:C:\Users\burst\Desktop\manga-stack\apps\manga-reader\.npmrc
+5 silly config load:file:C:\Users\burst\.npmrc
+6 silly config load:file:C:\Users\burst\AppData\Roaming\npm\etc\npmrc
+7 verbose title npm install @angular/service-worker@20.3.25
+8 verbose argv "install" "@angular/service-worker@20.3.25"
+9 verbose logfile logs-max:10 dir:C:\Users\burst\Desktop\manga-stack\apps\manga-reader\.npm-cache\_logs\2026-06-22T12_14_14_546Z-
+10 verbose logfile C:\Users\burst\Desktop\manga-stack\apps\manga-reader\.npm-cache\_logs\2026-06-22T12_14_14_546Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:4345298944 maxSize:1086324736 maxEntrySize:543162368
+13 silly idealTree buildDeps
+14 silly fetch manifest @angular/service-worker@20.3.25
+15 silly packumentCache full:https://registry.npmjs.org/@angular%2fservice-worker cache-miss
+16 verbose shrinkwrap failed to load node_modules/.package-lock.json out of date, updated: node_modules
+17 http cache https://registry.npmjs.org/@angular%2fservice-worker 21ms (cache hit)
+18 silly packumentCache full:https://registry.npmjs.org/@angular%2fservice-worker set size:2958548 disposed:false
+19 silly fetch manifest @angular/core@^20.3.0
+20 silly packumentCache full:https://registry.npmjs.org/@angular%2fcore cache-miss
+21 http cache https://registry.npmjs.org/@angular%2fcore 82ms (cache hit)
+22 silly packumentCache full:https://registry.npmjs.org/@angular%2fcore set size:3046829 disposed:false
+23 silly fetch manifest @angular/compiler@^20.3.0
+24 silly packumentCache full:https://registry.npmjs.org/@angular%2fcompiler cache-miss
+25 http cache https://registry.npmjs.org/@angular%2fcompiler 6ms (cache hit)
+26 silly packumentCache full:https://registry.npmjs.org/@angular%2fcompiler set size:2743627 disposed:false
+27 silly fetch manifest rxjs@~7.8.0
+28 silly packumentCache full:https://registry.npmjs.org/rxjs cache-miss
+29 http cache https://registry.npmjs.org/rxjs 4ms (cache hit)
+30 silly packumentCache full:https://registry.npmjs.org/rxjs set size:980097 disposed:false
+31 silly fetch manifest zone.js@~0.15.0
+32 silly packumentCache full:https://registry.npmjs.org/zone.js cache-miss
+33 http cache https://registry.npmjs.org/zone.js 6ms (cache hit)
+34 silly packumentCache full:https://registry.npmjs.org/zone.js set size:378576 disposed:false
+35 silly placeDep ROOT @angular/service-worker@20.3.25 OK for: manga-reader@0.0.0 want: 20.3.25
+36 silly reify moves {}
+37 verbose stack Error: EPERM: operation not permitted, mkdir 'C:\Users\burst\Desktop\manga-stack\apps\manga-reader\node_modules\@esbuild\aix-ppc64'
+37 verbose stack     at async mkdir (node:internal/fs/promises:860:10)
+37 verbose stack     at async C:\Program Files\nodejs\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:624:20
+37 verbose stack     at async Promise.allSettled (index 25)
+37 verbose stack     at async [reifyPackages] (C:\Program Files\nodejs\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:325:11)
+37 verbose stack     at async Arborist.reify (C:\Program Files\nodejs\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:142:5)
+37 verbose stack     at async Install.exec (C:\Program Files\nodejs\node_modules\npm\lib\commands\install.js:150:5)
+37 verbose stack     at async Npm.exec (C:\Program Files\nodejs\node_modules\npm\lib\npm.js:207:9)
+37 verbose stack     at async module.exports (C:\Program Files\nodejs\node_modules\npm\lib\cli\entry.js:74:5)
+38 error code EPERM
+39 error syscall mkdir
+40 error path C:\Users\burst\Desktop\manga-stack\apps\manga-reader\node_modules\@esbuild\aix-ppc64
+41 error errno -4048
+42 error Error: EPERM: operation not permitted, mkdir 'C:\Users\burst\Desktop\manga-stack\apps\manga-reader\node_modules\@esbuild\aix-ppc64'
+42 error     at async mkdir (node:internal/fs/promises:860:10)
+42 error     at async C:\Program Files\nodejs\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:624:20
+42 error     at async Promise.allSettled (index 25)
+42 error     at async [reifyPackages] (C:\Program Files\nodejs\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:325:11)
+42 error     at async Arborist.reify (C:\Program Files\nodejs\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:142:5)
+42 error     at async Install.exec (C:\Program Files\nodejs\node_modules\npm\lib\commands\install.js:150:5)
+42 error     at async Npm.exec (C:\Program Files\nodejs\node_modules\npm\lib\npm.js:207:9)
+42 error     at async module.exports (C:\Program Files\nodejs\node_modules\npm\lib\cli\entry.js:74:5) {
+42 error   errno: -4048,
+42 error   code: 'EPERM',
+42 error   syscall: 'mkdir',
+42 error   path: 'C:\\Users\\burst\\Desktop\\manga-stack\\apps\\manga-reader\\node_modules\\@esbuild\\aix-ppc64'
+42 error }
+43 error
+43 error The operation was rejected by your operating system.
+43 error It's possible that the file was already in use (by a text editor or antivirus),
+43 error or that you lack permissions to access it.
+43 error
+43 error If you believe this might be a permissions issue, please double-check the
+43 error permissions of the file and its containing directories, or try running
+43 error the command again as root/Administrator.
+44 silly unfinished npm timer reify 1782130455114
+45 silly unfinished npm timer reify:createSparse 1782130455387
+46 verbose cwd C:\Users\burst\Desktop\manga-stack\apps\manga-reader
+47 verbose os Windows_NT 10.0.26200
+48 verbose node v22.20.0
+49 verbose npm  v10.9.3
+50 verbose exit -4048
+51 verbose code -4048
+52 error A complete log of this run can be found in: C:\Users\burst\Desktop\manga-stack\apps\manga-reader\.npm-cache\_logs\2026-06-22T12_14_14_546Z-debug-0.log

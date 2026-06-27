@@ -1,0 +1,187 @@
+<section class="app-page series-page">
+  @if (loading) {
+    <app-loading-state
+      label="Cargando serie..."
+      detail="Estamos reuniendo la portada y los capitulos."
+    />
+  } @else if (errorMessage) {
+    <section class="series-feedback" role="alert">
+      <div>
+        <p class="app-kicker">Serie</p>
+        <h1 class="app-page-title">No se pudo abrir esta serie.</h1>
+        <p class="error-text">{{ errorMessage }}</p>
+      </div>
+      <a class="app-button app-button-secondary" routerLink="/library">
+        <app-icon name="back" [size]="18" [decorative]="true" />
+        Volver a biblioteca
+      </a>
+    </section>
+  } @else if (!series) {
+    <app-empty-state
+      title="Serie no disponible."
+      message="No hemos encontrado los datos necesarios para mostrar esta serie."
+      actionLabel="Volver a biblioteca"
+      actionLink="/library"
+    />
+  } @else {
+    <header class="series-header">
+      <a class="app-button app-button-secondary" routerLink="/library">
+        <app-icon name="back" [size]="18" [decorative]="true" />
+        Volver
+      </a>
+    </header>
+
+    <section class="series-hero">
+      <div class="series-cover-panel">
+        <div class="series-cover app-cover">
+          @if (coverUrl) {
+            <img [src]="coverUrl" [alt]="'Portada de ' + series.name" loading="lazy" decoding="async" />
+          } @else {
+            <div class="app-cover-placeholder" aria-hidden="true">
+              <span>{{ series.name.slice(0, 1) }}</span>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="series-copy">
+        <p class="app-kicker">Serie</p>
+        <h1 class="app-page-title">{{ series.name }}</h1>
+        <p class="app-page-subtitle">{{ seriesSummary }}</p>
+
+        <p class="series-meta metadata-inline metadata-inline--wrap">
+          <span>{{ books.length || series.booksCount || 0 }} capitulos</span>
+          @if (series.metadata.language) {
+            <span class="metadata-inline-separator" aria-hidden="true">&middot;</span>
+            <span>{{ series.metadata.language }}</span>
+          }
+          @if (series.metadata.status) {
+            <span class="metadata-inline-separator" aria-hidden="true">&middot;</span>
+            <span>{{ series.metadata.status }}</span>
+          }
+        </p>
+
+        @if (primaryBook; as book) {
+          <div class="action-row action-row--stack-mobile series-hero-actions">
+            <a class="app-button app-button-primary" [routerLink]="['/reader', book.id]" [state]="{ seriesId: series.id }">
+              <app-icon [name]="book.readProgress?.page ? 'continue' : 'play'" [size]="18" [decorative]="true" />
+              {{ primaryActionLabel }}
+            </a>
+            <button class="app-button app-button-secondary section-action" type="button" (click)="openDownloadChapters()">
+              <app-icon name="download" [size]="18" [decorative]="true" />
+              Descargar capitulos
+            </button>
+          </div>
+        } @else {
+          <p class="series-empty-copy">Sin capitulos disponibles por ahora.</p>
+        }
+      </div>
+    </section>
+
+    @if (!sortedBooks.length) {
+      <app-empty-state
+        title="Sin capitulos disponibles."
+        message="Cuando la serie tenga capitulos listos para leer, apareceran aqui."
+      />
+    } @else {
+      <section class="chapter-listing">
+        <div class="app-section-header">
+          <div class="chapter-listing-heading">
+            <h2 class="app-main-title">Capitulos</h2>
+            <p class="app-muted">{{ sortedBooks.length }} disponibles</p>
+          </div>
+
+          <button class="app-button app-button-secondary section-action chapter-jump-button" type="button" (click)="openChapterJump()">
+            <app-icon name="search" [size]="18" [decorative]="true" />
+            Ir a capitulo
+          </button>
+        </div>
+
+        <div class="chapter-rows">
+          @for (book of sortedBooks; track book.id; let index = $index) {
+            <button
+              class="chapter-row"
+              type="button"
+              [class.is-read]="chapterRowClass(book) === 'is-read'"
+              [class.is-progress]="chapterRowClass(book) === 'is-progress'"
+              [attr.aria-label]="chapterActionAriaLabel(book)"
+              (click)="openBook(book)"
+            >
+              <div class="chapter-row-index">{{ chapterIndexLabel(book, index) }}</div>
+
+              <div class="chapter-row-copy">
+                <h3>{{ chapterDisplayTitle(book, index) }}</h3>
+                <p class="chapter-row-meta">{{ chapterMetaLabel(book) }}</p>
+              </div>
+
+              <div class="chapter-row-indicator" aria-hidden="true">
+                <app-icon [name]="chapterActionIcon(book)" [size]="18" [decorative]="true" />
+              </div>
+            </button>
+          }
+        </div>
+      </section>
+    }
+  }
+</section>
+
+@if (chapterJumpOpen()) {
+  <app-dialog
+    title="Ir a capitulo"
+    description="Busca por numero o titulo."
+    closeLabel="Cerrar"
+    (closed)="closeChapterJump()"
+  >
+    <div class="chapter-jump-sheet">
+      <label class="app-label">
+        <span class="app-label-text">Numero o titulo</span>
+        <input
+          class="app-input"
+          type="text"
+          [value]="chapterJumpQuery()"
+          placeholder="Buscar capitulo o numero"
+          (input)="updateChapterJumpQuery($any($event.target).value)"
+        />
+      </label>
+
+      <div class="chapter-jump-results">
+        @for (book of filteredJumpBooks; track book.id; let index = $index) {
+          <button
+            class="chapter-jump-row"
+            type="button"
+            [class.is-read]="chapterRowClass(book) === 'is-read'"
+            [class.is-progress]="chapterRowClass(book) === 'is-progress'"
+            [attr.aria-label]="chapterActionAriaLabel(book)"
+            (click)="openBook(book)"
+          >
+            <span class="chapter-jump-index">{{ chapterIndexLabel(book, index) }}</span>
+            <span class="chapter-jump-copy">
+              <strong>{{ chapterDisplayTitle(book, index) }}</strong>
+              <small>{{ chapterMetaLabel(book) }}</small>
+            </span>
+            <app-icon [name]="chapterActionIcon(book)" [size]="17" [decorative]="true" />
+          </button>
+        } @empty {
+          <p class="chapter-jump-empty">No encontramos capitulos con ese texto.</p>
+        }
+      </div>
+    </div>
+  </app-dialog>
+}
+
+@if (downloadSheetOpen()) {
+  <app-dialog
+    title="Descargar capitulos"
+    description="Elige como quieres traer capitulos nuevos sin salir de esta serie."
+    closeLabel="Cerrar"
+    (closed)="closeDownloadSheet()"
+  >
+    <div class="series-download-sheet">
+      <app-search-download
+        [embedded]="true"
+        [initialSeriesId]="series?.id ?? ''"
+        [initialSeriesTitle]="downloadSearchTitle"
+      />
+    </div>
+  </app-dialog>
+}

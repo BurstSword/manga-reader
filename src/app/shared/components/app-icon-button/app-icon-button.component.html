@@ -1,0 +1,17 @@
+<button
+  class="icon-button"
+  [class.icon-button--primary]="variant === 'primary'"
+  [class.icon-button--secondary]="variant === 'secondary'"
+  [class.icon-button--ghost]="variant === 'ghost'"
+  [class.icon-button--danger]="variant === 'danger'"
+  [class.icon-button--with-label]="showLabel"
+  [type]="type"
+  [disabled]="disabled"
+  [attr.aria-label]="showLabel ? null : (ariaLabel || label)"
+  (click)="handleClick($event)"
+>
+  <app-icon [name]="icon" [size]="iconSize" [decorative]="true" />
+  @if (showLabel) {
+    <span>{{ label }}</span>
+  }
+</button>
